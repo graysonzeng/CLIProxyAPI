@@ -192,7 +192,7 @@ func TestAntigravityManagementOAuthUsesConfigLoginProxy(t *testing.T) {
 		t.Fatalf("global ProxyURL mutated to %q, want empty", cfg.ProxyURL)
 	}
 
-	credPath := filepath.Join(authDir, antigravity.CredentialFileName("login-proxy-user@example.test"))
+	credPath := filepath.Join(authDir, "antigravity-"+antigravity.LoginAccountBinding("10001")+".json")
 	raw, errRead := os.ReadFile(credPath)
 	if errRead != nil {
 		t.Fatalf("read credential: %v", errRead)
@@ -291,7 +291,7 @@ func TestSessionProxyURLOverridesConfigLoginProxy(t *testing.T) {
 		case "/userinfo":
 			_, _ = w.Write([]byte(`{"email":"override@example.test"}`))
 		case "/project":
-			_, _ = w.Write([]byte(`{"project_id":"p"}`))
+			_, _ = w.Write([]byte(`{"project_id":"ag-proj-override"}`))
 		default:
 			http.NotFound(w, r)
 		}
@@ -347,7 +347,7 @@ func TestSessionProxyURLOverridesConfigLoginProxy(t *testing.T) {
 	if hitsSession.Load() != 3 || hitsLogin.Load() != 0 || directHits.Load() != 0 {
 		t.Fatalf("hitsSession=%d hitsLogin=%d direct=%d, want 3,0,0", hitsSession.Load(), hitsLogin.Load(), directHits.Load())
 	}
-	raw, errRead := os.ReadFile(filepath.Join(authDir, antigravity.CredentialFileName("override@example.test")))
+	raw, errRead := os.ReadFile(filepath.Join(authDir, "antigravity-"+antigravity.LoginAccountBinding("10001")+".json"))
 	if errRead != nil {
 		t.Fatalf("read cred: %v", errRead)
 	}
