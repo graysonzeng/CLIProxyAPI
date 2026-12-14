@@ -93,7 +93,7 @@ type CredentialConfigPath struct{ Legacy, Path string }
 // CredentialConfigPaths returns the ordered OAuth and upstream prefixes used by the V8 parser.
 func CredentialConfigPaths() []CredentialConfigPath {
 	return []CredentialConfigPath{
-		{"auth-dir", "oauth.auth-dir"}, {"auth-auto-refresh-workers", "oauth.auth-auto-refresh-workers"},
+		{"auth-dir", "oauth.auth-dir"}, {"login-proxy", "oauth.login-proxy"}, {"auth-auto-refresh-workers", "oauth.auth-auto-refresh-workers"},
 		{"oauth-model-alias", "oauth.model-alias"}, {"oauth-excluded-models", "oauth.excluded-models"},
 		{"oauth-request-scoped-errors", "oauth.request-scoped-errors"}, {"oauth-settings", "oauth.settings"}, {"ws-auth", "oauth.providers.aistudio.ws-auth"},
 		{"codex.disable-codex-cloaking", "upstream.codex.disable-codex-cloaking"},
@@ -115,6 +115,8 @@ func CredentialConfigPaths() []CredentialConfigPath {
 		{"antigravity-signature-bypass-strict", "oauth.providers.antigravity.signature-bypass-strict"},
 		{"quota-exceeded.antigravity-credits", "oauth.providers.antigravity.antigravity-credits"},
 		{"xai", "upstream.xai"}, {"meta", "upstream.meta"}, {"devin", "oauth.providers.devin"}, {"google-ultra", "oauth.providers.google-ultra"},
+		// Fork: requests.proxy-fail-closed (V8 layout). Appended last so upstream OAuth/upstream ordering is unchanged.
+		{"proxy-fail-closed", "requests.proxy-fail-closed"},
 	}
 }
 
