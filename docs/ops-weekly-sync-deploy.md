@@ -8,7 +8,7 @@ Repos (/workspace/cliproxy):
 - CPA-Manager-Plus — official release tarballs only (seakee/CPA-Manager-Plus).
 
 Steps (`./run.sh`):
-1. Main-as-base: `sync` = upstream/main, merge origin/workflow (conflict -> stop, no deploy).
+1. Main-as-base: `sync` = upstream/main, merge origin/workflow. On conflict, do NOT stop (user 2026-12-28): resolve it in the same run, keeping upstream structure/APIs and re-applying the workflow fork's intent and tests on top (e.g. first-party OAuth preference, login-proxy, proxy-fail-closed), record each resolution in the merge commit, then continue with the gates below. Deploy only after the gates pass.
 2. Gates: go build, go vet, go test vs upstream/main baseline (no new FAIL packages).
 3. Push `sync:workflow` (fast-forward, never force). Push auth: git credential helper reading $OMP_GITHUB_TOKEN.
 4. Deploy: `MGMT_ROOT=mgmt scripts/deploy-ompcli-3repo.sh` — config/OAuth fingerprint before/after, clean-worktree linux/amd64 build with Version/Commit/BuildDate ldflags + .meta/.sha256, backup + .meta, install, restart, health/exe-sha/journal checks, auto-rollback on failure; then management.html with backup + served-sha check.
