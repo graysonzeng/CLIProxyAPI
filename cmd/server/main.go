@@ -1020,7 +1020,7 @@ func registerServerFlags(fs *flag.FlagSet, opts *serverFlagPointers) {
 	fs.BoolVar(opts.claudeLogin, "claude-login", false, "Login to Claude using OAuth")
 	fs.BoolVar(opts.noBrowser, "no-browser", false, "Don't open browser automatically for OAuth")
 	fs.IntVar(opts.oauthCallbackPort, "oauth-callback-port", 0, "Override OAuth callback port (defaults to provider-specific port)")
-	fs.StringVar(opts.loginProxyURL, "login-proxy", "", "Proxy URL used for the OAuth login flow and saved as the new credential's proxy_url (http, https, socks5, socks5h)")
+	fs.StringVar(opts.loginProxyURL, "login-proxy", "", "Proxy URL for one-shot CLI OAuth logins (-antigravity-login, etc.) and saved as the new credential's proxy_url; for long-running management WebUI OAuth use oauth.login-proxy in config instead (http, https, socks5, socks5h)")
 	fs.BoolVar(opts.antigravityLogin, "antigravity-login", false, "Login to Antigravity using OAuth")
 	fs.BoolVar(opts.kimiLogin, "kimi-login", false, "Login to Kimi (.com) using OAuth")
 	fs.BoolVar(opts.kimiAILogin, "kimi-ai-login", false, "Login to Kimi.ai using OAuth")
